@@ -60,7 +60,9 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
   \resumeSubheading{Praxis - The Platform for Your AI Workforce}{\href{https://praxis.shreyasmk.fyi/}{praxis.shreyasmk.fyi}}
     {Solo builder $\cdot$ Golang, TypeScript, AgentScope, LiteLLM, Temporal, OPA, Keycloak}{}
     \resumeItemListStart
-        \resumeItem{What it does}{Builds AI agents from a versioned spec, red-teams and evaluates them before deploy, and runs them behind one identity-aware gateway with per-agent identity, policy-as-code (OPA), spend attribution, and a tamper-evident audit trail.}
+        \resumeItem{Govern}{Every LLM and tool call passes one identity-aware gateway: each agent is a non-human identity with short-lived tokens, policies written in plain language compile to Rego and are enforced fail-closed by OPA, and spend is attributed to the exact human or agent.}
+        \resumeItem{Prove}{A red-team gate (OWASP LLM/Agentic Top 10, MITRE ATT\&CK, EU AI Act) and versioned evals must pass before an agent can deploy; every action lands on one tamper-evident audit trail.}
+        \resumeItem{Build \& run}{Agents are generated from a versioned spec onto AgentScope; business processes run as durable Temporal workflows with human approval on every state-changing call.}
     \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -96,6 +98,7 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
           Architected orchestration for document pipelines (extraction, OCR, classification, QC) with parallel processing, cutting processing time 40\%.}
     \resumeItemListEnd
 
+\newpage
 \resumeSubheading{IHX - A Perfios Company}{Bangalore, India}
     {Software Engineer}{Aug 2022 - Jul 2024}
     \resumeItemListStart
