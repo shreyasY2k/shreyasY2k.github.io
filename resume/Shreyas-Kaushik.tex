@@ -60,10 +60,7 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
   \resumeSubheading{Praxis - The Platform for Your AI Workforce}{\href{https://praxis.shreyasmk.fyi/}{praxis.shreyasmk.fyi}}
     {Solo builder $\cdot$ Golang, TypeScript, AgentScope, LiteLLM, Temporal, OPA, Keycloak}{}
     \resumeItemListStart
-        \resumeItem{Identity-aware gateway}{Every LLM and tool call passes one chokepoint (GATE) that verifies identity, enforces role-based authorization, runs inline prompt-injection/jailbreak guardrails, and signs an audit event. Each agent is a non-human identity minting short-lived tokens: no standing keys, forged actor headers ignored, suspension revokes token issuance instantly. Joiner/mover/leaver lifecycle, periodic access reviews, and SCIM 2.0 for enterprise IGA tooling.}
-        \resumeItem{Attribution \& audit}{Token spend and guardrail events attributed to the exact human or agent identity; provider-agnostic model routing with budgets via LiteLLM. Humans, agents, and service calls land on one signed, tamper-evident, object-locked timeline, queryable via an audit API for who did what, under which identity and role, against which model and data.}
-        \resumeItem{Proof before production}{WARDEN red-team gate runs adversarial and functional tests tagged to OWASP LLM/Agentic Top 10, MITRE ATT\&CK, GDPR, and the EU AI Act, and can block a deploy; Agent Evals grade runs on versioned datasets with optimization runs committable as the new baseline; a Policy Engine compiles natural-language rules to Rego, enforced fail-closed by OPA.}
-        \resumeItem{Build \& run}{Agents are declared as a versioned spec plus role file and generated onto AgentScope, each running as its own service; tools flagged for confirmation pause for human approve/deny. Workflow Composer runs business processes as durable Temporal graphs (agent, HTTP/MCP, rule-based decision, and human-task nodes), with a human gate on every state-changing external call. Driven by a CLI and an installable builder skill for Claude Code / Cursor.}
+        \resumeItem{What it does}{Builds AI agents from a versioned spec, red-teams and evaluates them before deploy, and runs them behind one identity-aware gateway with per-agent identity, policy-as-code (OPA), spend attribution, and a tamper-evident audit trail.}
     \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -85,7 +82,6 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
           Designing a system where domain experts and an AI co-designer build a domain ontology together: the AI proposes classes and relations, a named human confirms each definition, and the approved model is emitted as a validated TTL file and deployed onto a data-intelligence platform with ArcadeDB as the graph store and Apache Jena as the reasoning layer. Modeled bi-temporal provenance (valid time vs.\ belief time), first-class relations, a single validated write path, and append-only corrections, so the system can answer what it believed at any past moment, what is missing, and where sources disagree.}
     \resumeItemListEnd
 
-  \newpage
   \resumeSubheading{IHX - A Perfios Company}{Bangalore, India}
     {Senior Software Engineer}{Jul 2024 - Feb 2026}
     \resumeItemListStart
@@ -139,7 +135,7 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
     \resumeSubItem{AI Governance \& Knowledge Graphs}{\href{https://medium.com/@shreyasmk.mathur/nobody-left-to-ask-51ebbe36e5d7}{\textit{Nobody Left to Ask}} (2026) - why automated decisions make provenance the only witness left, and three questions vector/RAG stacks structurally cannot answer. \href{https://medium.com/@shreyasmk.mathur/your-database-has-one-clock-it-needs-two-9890210cb73f}{\textit{Your Database Has One Clock. It Needs Two.}} (2026) - bi-temporal modeling for security and audit data.}
     \resumeSubItem{Identity}{Multi-part series on Keycloak MFA/SSO (custom plugins, SMS/Email/TOTP/Telegram, centralized user management).}
     \resumeSubItem{Education}{B.E., Information Science, Sapthagiri College of Engineering, Bangalore (2018-2022); CGPA 8.5}
-    \resumeSubItem{Certifications}{Architecting with Google Compute Engine (Coursera); The Modern JavaScript Bootcamp (Udemy)}
+    \resumeSubItem{Certifications}{\href{https://www.credly.com/badges/8dc8e9d9-f024-46f9-8f77-5a5bd1b3910f}{Claude Certified Developer - Foundations} (Anthropic, 2026); Architecting with Google Compute Engine (Coursera); The Modern JavaScript Bootcamp (Udemy)}
   \resumeSubHeadingListEnd
 
 \end{document}
