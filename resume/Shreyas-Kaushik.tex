@@ -2,9 +2,9 @@
 \usepackage{latexsym}
 % One sans family throughout: IBM Plex Sans, legible on screen, and its text layer extracts exactly
 % (Source Sans and Lato write hyphens as U+2011/U+2010, which ATS parsers can mangle)
-% Bold text uses Plex Medium: the hierarchy holds without heavy, glaring headings
+% Bold is Plex Bold, so keywords stand out on a skim
 \usepackage{fontspec}
-\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Medium,BoldItalicFont=*-MediumItalic]
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage[usenames,dvipsnames]{color}
@@ -39,6 +39,8 @@
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
 
+% A little more leading than the default: Plex is wide, and dense lines tire the eye
+\linespread{1.10}\selectfont
 \begin{document}
 
 %-----HEADING---------
