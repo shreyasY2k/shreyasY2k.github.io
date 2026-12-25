@@ -51,11 +51,11 @@
 %------SUMMARY---------
 \section{Summary}
 \small{
-Senior engineer building the control plane for enterprise AI: LLM gateways with per-tenant budgets, policy-as-code (OPA/Rego) enforced fail-closed at runtime, non-human identity for agents, per-identity usage and spend attribution, red-team and eval gates before deploy, and tamper-evident audit trails across humans, agents, and tool calls. 4+ years shipping production platforms end-to-end at startups and in BFSI - TypeScript, Golang, Python, Kubernetes, AWS, Keycloak/OAuth. Currently building agentic, intelligent-automation, and knowledge-graph platforms at Mphasis, and independently built and launched \textbf{Praxis}, a live platform to build, prove, and run governed AI agents.
+Senior engineer building the control plane for enterprise AI: LLM gateways with per-tenant budgets, policy-as-code (OPA/Rego) enforced fail-closed at runtime, non-human identity for agents, per-identity usage and spend attribution, red-team and eval gates before deploy, and tamper-evident audit trails across humans, agents, and tool calls. 4+ years shipping production platforms end-to-end at startups and in BFSI - TypeScript, Golang, Python, Kubernetes, AWS, Keycloak/OAuth. Currently building agentic, intelligent-automation, and knowledge-graph platforms at Mphasis, and independently built \textbf{Praxis} (governed AI agents) and \textbf{OntoFlow} (governed knowledge graphs).
 }
 
 %------PRAXIS---------
-\section{Independent Product}
+\section{Independent Products}
   \resumeSubHeadingListStart
   \resumeSubheading{Praxis - The Platform for Your AI Workforce}{\href{https://praxis.shreyasmk.fyi/}{praxis.shreyasmk.fyi}}
     {Solo builder $\cdot$ Golang, TypeScript, AgentScope, LiteLLM, Temporal, OPA, Keycloak}{}
@@ -63,6 +63,12 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
         \resumeItem{Govern}{Every LLM and tool call passes one identity-aware gateway: each agent is a non-human identity with short-lived tokens, policies written in plain language compile to Rego and are enforced fail-closed by OPA, and spend is attributed to the exact human or agent.}
         \resumeItem{Prove}{A red-team gate (OWASP LLM/Agentic Top 10, MITRE ATT\&CK, EU AI Act) and versioned evals must pass before an agent can deploy; every action lands on one tamper-evident audit trail.}
         \resumeItem{Build \& run}{Agents are generated from a versioned spec onto AgentScope; business processes run as durable Temporal workflows with human approval on every state-changing call.}
+    \resumeItemListEnd
+  \resumeSubheading{OntoFlow - Governed Ontologies and Knowledge Graphs}{\href{https://ontoflow.shreyasmk.fyi/}{ontoflow.shreyasmk.fyi}}
+    {Solo builder $\cdot$ Python, FastAPI, React, RDF/OWL, SHACL, Jena, ArcadeDB, MCP}{}
+    \resumeItemListStart
+        \resumeItem{Design}{Domain experts and an AI co-designer build ontology realms from competency questions; SHACL gates, peer review and a governance vote decide what is integrated, and facts enter only through one guarded, human-reviewed write path.}
+        \resumeItem{Deterministic audit \& replay}{Agents connect to the graph over MCP and act within each person's clearance; every read and write lands on an HMAC-chained, bi-temporal record, so any agent decision can be audited and replayed exactly as the graph stood when it was made.}
     \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -76,14 +82,15 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
         \resumeItem{ATOM - Enterprise Agentic Platform}
           {\textit{TypeScript, Golang, FastAPI, React, Kubernetes, Kafka (Redpanda), OPA, PostgreSQL, Redis}\newline
           Architected and shipped a multi-tenant platform for BFSI clients - TypeScript/Golang/FastAPI services, a web Studio UI, and a policy gateway (auth, OPA, rate-limiting, immutable audit log) - now running 500+ agents at 1M+ requests/day. Built AEGIS, its security layer, which red-teams agents (prompt injection, jailbreak, goal-hijacking) and enforces PCI-DSS/GDPR/DORA guardrails.}
+        \resumeItem{Loom - Agentic Automation for BPO Operations}
+          {\textit{Rust, Temporal, 3270/mainframe, Java Access Bridge, UI Automation, Playwright; endpoint agent via MDM}\newline
+          Rebuilt the Kinetiq BPA platform in Rust as an endpoint agent shipped to operator desktops through MDM. It drives the apps BPO teams already use - mainframe green screens, Java and .NET clients, web and mail - through the UI alone, with no back-end integration and a small, fast footprint. Each process moves record, automate, shadow, autonomous; every business decision writes a decision record (evidence, recommendation, the human's choice and reason) that decides when a step can run without a person.}
         \resumeItem{OathKeeper - Intelligent RPA for BFSI Operations (in progress)}
           {\textit{RPA across Java, C\#, Web, Mail \& Mainframe; PII redaction; audit; foundation-model training}\newline
           Today an SOP can be automated with RPA, but the intelligence is lost: the factors that made a BPS operator take a decision never reach the bot. OathKeeper keeps that oath. It captures operators across Java, C\#, web, mail, and mainframe applications, with redaction at capture and every step audited, and moves each process through record, replay, shadow, and takeover. The recorded behaviour, screenshots, and sessions then train a foundation model to decide the next action, cutting human-in-the-loop to the calls that need a person.}
-        \resumeItem{Ontologic - AI-Co-Designed Knowledge Graph for Enterprise Intelligence}
-          {\textit{RDF/OWL, Turtle, SHACL, Apache Jena, ArcadeDB, LLMs}\newline
-          Designing a system where domain experts and an AI co-designer build a domain ontology together: the AI proposes classes and relations, a named human confirms each definition, and the approved model is emitted as a validated TTL file and deployed onto a data-intelligence platform with ArcadeDB as the graph store and Apache Jena as the reasoning layer. Modeled bi-temporal provenance (valid time vs.\ belief time), first-class relations, a single validated write path, and append-only corrections, so the system can answer what it believed at any past moment, what is missing, and where sources disagree.}
     \resumeItemListEnd
 
+\newpage
   \resumeSubheading{IHX - A Perfios Company}{Bangalore, India}
     {Senior Software Engineer}{Jul 2024 - Feb 2026}
     \resumeItemListStart
@@ -98,7 +105,6 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
           Architected orchestration for document pipelines (extraction, OCR, classification, QC) with parallel processing, cutting processing time 40\%.}
     \resumeItemListEnd
 
-\newpage
 \resumeSubheading{IHX - A Perfios Company}{Bangalore, India}
     {Software Engineer}{Aug 2022 - Jul 2024}
     \resumeItemListStart
