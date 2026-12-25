@@ -2,8 +2,9 @@
 \usepackage{latexsym}
 % One sans family throughout: IBM Plex Sans, legible on screen, and its text layer extracts exactly
 % (Source Sans and Lato write hyphens as U+2011/U+2010, which ATS parsers can mangle)
-\usepackage[sfdefault]{plex-sans}
-\renewcommand{\familydefault}{\sfdefault}
+% Bold text uses Plex Medium: the hierarchy holds without heavy, glaring headings
+\usepackage{fontspec}
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Medium,BoldItalicFont=*-MediumItalic]
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage[usenames,dvipsnames]{color}
@@ -47,10 +48,10 @@
   \small
   Email: \href{mailto:shreyasmk.mathur@gmail.com}{shreyasmk.mathur@gmail.com} $\cdot$
   Phone: +91 8867229568 $\cdot$
-  Website: \href{https://shreyasmk.fyi}{shreyasmk.fyi} \\ \vspace{2pt}
-  LinkedIn: \href{https://linkedin.com/in/me-shreyasmk}{linkedin.com/in/me-shreyasmk} $\cdot$
-  GitHub: \href{https://github.com/shreyasY2k}{github.com/shreyasY2k} $\cdot$
-  Medium: \href{https://medium.com/@shreyasmk.mathur}{@shreyasmk.mathur}
+  Website: \href{https://shreyasmk.fyi}{https://shreyasmk.fyi} \\ \vspace{2pt}
+  LinkedIn: \href{https://linkedin.com/in/me-shreyasmk}{https://linkedin.com/in/me-shreyasmk} $\cdot$
+  GitHub: \href{https://github.com/shreyasY2k}{https://github.com/shreyasY2k} \\ \vspace{2pt}
+  Medium: \href{https://medium.com/@shreyasmk.mathur}{https://medium.com/@shreyasmk.mathur}
 \end{center}
 
 %------SUMMARY---------
@@ -62,14 +63,14 @@ Forward deployed engineer: I sit with the client, learn how their operation actu
 %------PRAXIS---------
 \section{Independent Products}
   \resumeSubHeadingListStart
-  \resumeSubheading{Praxis - The Platform for Your AI Workforce}{\href{https://praxis.shreyasmk.fyi/}{praxis.shreyasmk.fyi}}
+  \resumeSubheading{Praxis - The Platform for Your AI Workforce}{\href{https://praxis.shreyasmk.fyi/}{https://praxis.shreyasmk.fyi}}
     {Solo builder $\cdot$ Golang, TypeScript, AgentScope, LiteLLM, Temporal, OPA, Keycloak}{}
     \resumeItemListStart
         \resumeItem{Govern}{Every LLM and tool call passes one identity-aware gateway: each agent is a non-human identity with short-lived tokens, policies written in plain language compile to Rego and are enforced fail-closed by OPA, and spend is attributed to the exact human or agent.}
         \resumeItem{Prove}{A red-team gate (OWASP LLM/Agentic Top 10, MITRE ATT\&CK, EU AI Act) and versioned evals must pass before an agent can deploy; every action lands on one tamper-evident audit trail.}
         \resumeItem{Build \& run}{Agents are generated from a versioned spec onto AgentScope; business processes run as durable Temporal workflows with human approval on every state-changing call.}
     \resumeItemListEnd
-  \resumeSubheading{OntoFlow - Governed Ontologies and Knowledge Graphs}{\href{https://ontoflow.shreyasmk.fyi/}{ontoflow.shreyasmk.fyi}}
+  \resumeSubheading{OntoFlow - Governed Ontologies and Knowledge Graphs}{\href{https://ontoflow.shreyasmk.fyi/}{https://ontoflow.shreyasmk.fyi}}
     {Solo builder $\cdot$ Python, FastAPI, React, RDF/OWL, SHACL, Jena, ArcadeDB, MCP}{}
     \resumeItemListStart
         \resumeItem{Design}{Domain experts and an AI co-designer build ontology realms from competency questions; SHACL gates, peer review and a governance vote decide what is integrated, and facts enter only through one guarded, human-reviewed write path.}
@@ -138,9 +139,9 @@ Forward deployed engineer: I sit with the client, learn how their operation actu
 \section{Other Projects}
   \resumeSubHeadingListStart
     \resumeSubItem{Collaborative Compiler (JavaScript, WebSockets)}
-      {Real-time multi-user code editor with autocomplete, built by hand before AI coding assistants existed. \href{https://github.com/shreyasY2k/Collaborative-Compiler}{github.com/shreyasY2k/Collaborative-Compiler}}
+      {Real-time multi-user code editor with autocomplete, built by hand before AI coding assistants existed. \href{https://github.com/shreyasY2k/Collaborative-Compiler}{https://github.com/shreyasY2k/Collaborative-Compiler}}
     \resumeSubItem{Contra (Three.js)}
-      {Complete 3D run-and-gun shooter built in 2 hours with AI tooling - enemy AI, vehicle physics, particle systems. \href{https://shreyasy2k.github.io/contra}{shreyasy2k.github.io/contra}}
+      {Complete 3D run-and-gun shooter built in 2 hours with AI tooling - enemy AI, vehicle physics, particle systems. \href{https://shreyasy2k.github.io/contra}{https://shreyasy2k.github.io/contra}}
   \resumeSubHeadingListEnd
 
 %------WRITING & EDUCATION---------
