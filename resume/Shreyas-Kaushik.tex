@@ -1,5 +1,9 @@
 \documentclass[a4paper,11pt]{article}
 \usepackage{latexsym}
+% One sans family throughout: IBM Plex Sans, legible on screen, and its text layer extracts exactly
+% (Source Sans and Lato write hyphens as U+2011/U+2010, which ATS parsers can mangle)
+\usepackage[sfdefault]{plex-sans}
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage[usenames,dvipsnames]{color}
@@ -20,7 +24,7 @@
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
-\titleformat{\section}{\vspace{-6pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\titleformat{\section}{\vspace{-6pt}\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 \newcommand{\resumeItem}[2]{\item\small{\textbf{#1}{: #2 \vspace{-1pt}}}}
 \newcommand{\resumeSubheading}[4]{\vspace{-1pt}\item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
@@ -51,7 +55,7 @@
 %------SUMMARY---------
 \section{Summary}
 \small{
-Senior engineer building the control plane for enterprise AI: LLM gateways with per-tenant budgets, policy-as-code (OPA/Rego) enforced fail-closed at runtime, non-human identity for agents, per-identity usage and spend attribution, red-team and eval gates before deploy, and tamper-evident audit trails across humans, agents, and tool calls. 4+ years shipping production platforms end-to-end at startups and in BFSI - TypeScript, Golang, Python, Kubernetes, AWS, Keycloak/OAuth. Currently building agentic, intelligent-automation, and knowledge-graph platforms at Mphasis, and independently built \textbf{Praxis} (governed AI agents) and \textbf{OntoFlow} (governed knowledge graphs).
+Senior engineer building the control plane for enterprise AI: LLM gateways with per-tenant budgets, policy-as-code (OPA/Rego) enforced fail-closed at runtime, non-human identity for agents, per-identity usage and spend attribution, red-team and eval gates before deploy, and tamper-evident audit trails across humans, agents, and tool calls. 4+ years shipping production platforms end-to-end at startups and in BFSI - TypeScript, Golang, Python, Kubernetes, AWS, Keycloak/OAuth. Currently leading a team of 3-5 building agentic, intelligent-automation, and knowledge-graph platforms at Mphasis, and independently built \textbf{Praxis} (governed AI agents) and \textbf{OntoFlow} (governed knowledge graphs).
 }
 
 %------PRAXIS---------
@@ -79,21 +83,23 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
   \resumeSubheading{Mphasis}{Bangalore, India}
     {Senior Software Engineer, Applied AI}{Feb 2026 - Present}
     \resumeItemListStart
+        \resumeItem{Team lead}{Leading teams of 3-5 engineers across ATOM, Loom and OathKeeper: architecture, design and code reviews, delivery, and the engineer the team turns to.}
         \resumeItem{ATOM - Enterprise Agentic Platform}
           {\textit{TypeScript, Golang, FastAPI, React, Kubernetes, Kafka (Redpanda), OPA, PostgreSQL, Redis}\newline
           Architected and shipped a multi-tenant platform for BFSI clients - TypeScript/Golang/FastAPI services, a web Studio UI, and a policy gateway (auth, OPA, rate-limiting, immutable audit log) - now running 500+ agents at 1M+ requests/day. Built AEGIS, its security layer, which red-teams agents (prompt injection, jailbreak, goal-hijacking) and enforces PCI-DSS/GDPR/DORA guardrails.}
         \resumeItem{Loom - Agentic Automation for BPO Operations}
           {\textit{Rust, Temporal, 3270/mainframe, Java Access Bridge, UI Automation, Playwright; endpoint agent via MDM}\newline
-          Rebuilt the Kinetiq BPA platform in Rust as an endpoint agent shipped to operator desktops through MDM. It drives the apps BPO teams already use - mainframe green screens, Java and .NET clients, web and mail - through the UI alone, with no back-end integration and a small, fast footprint. Each process moves record, automate, shadow, autonomous; every business decision writes a decision record (evidence, recommendation, the human's choice and reason) that decides when a step can run without a person.}
+          A Rust version of the Kinetiq BPA approach, built as an endpoint agent shipped to operator desktops through MDM. It drives the apps BPO teams already use - mainframe green screens, Java and .NET clients, web and mail - through the UI alone, with no back-end integration and a small, fast footprint. Each process moves record, automate, shadow, autonomous; every business decision writes a decision record (evidence, recommendation, the human's choice and reason) that decides when a step can run without a person.}
         \resumeItem{OathKeeper - Intelligent RPA for BFSI Operations (in progress)}
           {\textit{RPA across Java, C\#, Web, Mail \& Mainframe; PII redaction; audit; foundation-model training}\newline
-          Today an SOP can be automated with RPA, but the intelligence is lost: the factors that made a BPS operator take a decision never reach the bot. OathKeeper keeps that oath. It captures operators across Java, C\#, web, mail, and mainframe applications, with redaction at capture and every step audited, and moves each process through record, replay, shadow, and takeover. The recorded behaviour, screenshots, and sessions then train a foundation model to decide the next action, cutting human-in-the-loop to the calls that need a person.}
+          RPA can automate an SOP but loses the operator's judgement; OathKeeper keeps it. It captures operators across Java, C\#, web, mail, and mainframe applications, with redaction at capture and every step audited, and moves each process through record, replay, shadow, and takeover. The recorded behaviour, screenshots, and sessions then train a foundation model to decide the next action, cutting human-in-the-loop to the calls that need a person.}
     \resumeItemListEnd
 
 \newpage
   \resumeSubheading{IHX - A Perfios Company}{Bangalore, India}
     {Senior Software Engineer}{Jul 2024 - Feb 2026}
     \resumeItemListStart
+        \resumeItem{Team lead}{Led a 2-engineer team and was the go-to engineer for the platform, its infrastructure and identity.}
         \resumeItem{Persistence Engine}
           {\textit{TypeScript, TypeORM, PostgreSQL, Redis}\newline
           Architected a single-layer persistence solution that cut average query time from 1-2s to 10-15ms across 10 tables.}
@@ -123,9 +129,9 @@ Senior engineer building the control plane for enterprise AI: LLM gateways with 
   \resumeSubHeadingListStart
     \resumeSubItem{AI Governance \& Security}{LLM gateway design, OPA / Rego policy-as-code, agent identity \& short-lived service tokens, SCIM 2.0, access reviews, red-teaming (OWASP LLM/Agentic Top 10, MITRE ATT\&CK), PII-aware routing, budget governance, immutable audit logging}
     \resumeSubItem{Agents \& LLMs}{Multi-agent orchestration, agent evals \& grading, human-in-the-loop workflows, intelligent RPA (record, replay, shadow, takeover), RAG, LiteLLM, LangGraph, LangChain, AgentScope}
-    \resumeSubItem{Knowledge Graphs}{RDF / OWL ontologies, Turtle (TTL), SHACL, SPARQL, Apache Jena, ArcadeDB, bi-temporal data modeling}
+    \resumeSubItem{Knowledge Graphs}{RDF / OWL ontologies, Turtle (TTL), SHACL, SPARQL, Apache Jena, ArcadeDB, pgvector embeddings, bi-temporal data modeling}
     \resumeSubItem{Languages \& Backend}{TypeScript, Golang, Python, SQL; Node.js, FastAPI, Django, Express, REST, WebSockets, Kafka (Redpanda), Temporal, event-driven architecture}
-    \resumeSubItem{Data \& Infra}{PostgreSQL, MongoDB, Redis; AWS (EKS, SQS, SNS, S3, API Gateway, Cognito), Docker, Kubernetes, Helm, GitHub Actions}
+    \resumeSubItem{Data \& Infra}{PostgreSQL, MongoDB, Redis; AWS (EKS, SQS, SNS, S3, API Gateway, Cognito), Docker, Kubernetes, Helm, GitHub Actions; testing with pytest, Vitest and Playwright}
     \resumeSubItem{Identity \& Observability}{Keycloak, OAuth 2.0, JWT, MFA, SSO; Grafana, Loki, Tempo, Prometheus}
   \resumeSubHeadingListEnd
 

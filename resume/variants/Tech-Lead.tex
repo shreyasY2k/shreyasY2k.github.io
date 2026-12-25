@@ -1,0 +1,157 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{latexsym}
+% One sans family throughout: IBM Plex Sans, legible on screen, and its text layer extracts exactly
+% (Source Sans and Lato write hyphens as U+2011/U+2010, which ATS parsers can mangle)
+\usepackage[sfdefault]{plex-sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.530in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.45in}
+\addtolength{\textheight}{1in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-6pt}\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\newcommand{\resumeItem}[2]{\item\small{\textbf{#1}{: #2 \vspace{-1pt}}}}
+\newcommand{\resumeSubheading}[4]{\vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{#3} & \textit{#4} \\
+    \end{tabular*}\vspace{-4pt}}
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-2pt}}
+\renewcommand{\labelitemii}{$\circ$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+%-----HEADING---------
+\begin{center}
+  {\LARGE \textbf{Shreyas M Kaushik}} \\ \vspace{3pt}
+  {\large Tech Lead} \\ \vspace{4pt}
+  \small
+  Email: \href{mailto:shreyasmk.mathur@gmail.com}{shreyasmk.mathur@gmail.com} $\cdot$
+  Phone: +91 8867229568 $\cdot$
+  Website: \href{https://shreyasmk.fyi}{shreyasmk.fyi} \\ \vspace{2pt}
+  LinkedIn: \href{https://linkedin.com/in/me-shreyasmk}{linkedin.com/in/me-shreyasmk} $\cdot$
+  GitHub: \href{https://github.com/shreyasY2k}{github.com/shreyasY2k} $\cdot$
+  Medium: \href{https://medium.com/@shreyasmk.mathur}{@shreyasmk.mathur}
+\end{center}
+
+%------SUMMARY---------
+\section{Summary}
+\small{
+Tech lead who stays hands-on: leading teams of 3-5 engineers at Mphasis across three BFSI products (an agentic platform running 500+ agents at 1M+ requests/day, Rust-based BPO automation, and intelligent RPA), and before that a 2-engineer team at IHX as the go-to engineer for the platform, its infrastructure and identity. I set the architecture, review the designs and the code, and work directly with clients such as Flagstar Bank and Aditya Birla Health Insurance. 4+ years shipping production platforms end-to-end - TypeScript, Golang, Python, Kubernetes, AWS, Keycloak. Independently built and launched \textbf{Praxis} and \textbf{OntoFlow}.
+}
+
+%------PRAXIS---------
+\section{Independent Products}
+  \resumeSubHeadingListStart
+  \resumeSubheading{Praxis - The Platform for Your AI Workforce}{\href{https://praxis.shreyasmk.fyi/}{praxis.shreyasmk.fyi}}
+    {Solo builder $\cdot$ Golang, TypeScript, AgentScope, LiteLLM, Temporal, OPA, Keycloak}{}
+    \resumeItemListStart
+        \resumeItem{Govern}{Every LLM and tool call passes one identity-aware gateway: each agent is a non-human identity with short-lived tokens, policies written in plain language compile to Rego and are enforced fail-closed by OPA, and spend is attributed to the exact human or agent.}
+        \resumeItem{Prove}{A red-team gate (OWASP LLM/Agentic Top 10, MITRE ATT\&CK, EU AI Act) and versioned evals must pass before an agent can deploy; every action lands on one tamper-evident audit trail.}
+        \resumeItem{Build \& run}{Agents are generated from a versioned spec onto AgentScope; business processes run as durable Temporal workflows with human approval on every state-changing call.}
+    \resumeItemListEnd
+  \resumeSubheading{OntoFlow - Governed Ontologies and Knowledge Graphs}{\href{https://ontoflow.shreyasmk.fyi/}{ontoflow.shreyasmk.fyi}}
+    {Solo builder $\cdot$ Python, FastAPI, React, RDF/OWL, SHACL, Jena, ArcadeDB, MCP}{}
+    \resumeItemListStart
+        \resumeItem{Design}{Domain experts and an AI co-designer build ontology realms from competency questions; SHACL gates, peer review and a governance vote decide what is integrated, and facts enter only through one guarded, human-reviewed write path.}
+        \resumeItem{Deterministic audit \& replay}{Agents connect to the graph over MCP and act within each person's clearance; every read and write lands on an HMAC-chained, bi-temporal record, so any agent decision can be audited and replayed exactly as the graph stood when it was made.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%------EXPERIENCE---------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+  \resumeSubheading{Mphasis}{Bangalore, India}
+    {Senior Software Engineer, Applied AI}{Feb 2026 - Present}
+    \resumeItemListStart
+        \resumeItem{Team lead}{Leading teams of 3-5 engineers across ATOM, Loom and OathKeeper: architecture, design and code reviews, delivery, and the engineer the team turns to.}
+        \resumeItem{ATOM - Enterprise Agentic Platform}
+          {\textit{TypeScript, Golang, FastAPI, React, Kubernetes, Kafka (Redpanda), OPA, PostgreSQL, Redis}\newline
+          Architected and shipped a multi-tenant platform for BFSI clients - TypeScript/Golang/FastAPI services, a web Studio UI, and a policy gateway (auth, OPA, rate-limiting, immutable audit log) - now running 500+ agents at 1M+ requests/day. Built AEGIS, its security layer, which red-teams agents (prompt injection, jailbreak, goal-hijacking) and enforces PCI-DSS/GDPR/DORA guardrails.}
+        \resumeItem{Loom - Agentic Automation for BPO Operations}
+          {\textit{Rust, Temporal, 3270/mainframe, Java Access Bridge, UI Automation, Playwright; endpoint agent via MDM}\newline
+          A Rust version of the Kinetiq BPA approach, built as an endpoint agent shipped to operator desktops through MDM. It drives the apps BPO teams already use - mainframe green screens, Java and .NET clients, web and mail - through the UI alone, with no back-end integration and a small, fast footprint. Each process moves record, automate, shadow, autonomous; every business decision writes a decision record (evidence, recommendation, the human's choice and reason) that decides when a step can run without a person.}
+        \resumeItem{OathKeeper - Intelligent RPA for BFSI Operations (in progress)}
+          {\textit{RPA across Java, C\#, Web, Mail \& Mainframe; PII redaction; audit; foundation-model training}\newline
+          RPA can automate an SOP but loses the operator's judgement; OathKeeper keeps it. It captures operators across Java, C\#, web, mail, and mainframe applications, with redaction at capture and every step audited, and moves each process through record, replay, shadow, and takeover. The recorded behaviour, screenshots, and sessions then train a foundation model to decide the next action, cutting human-in-the-loop to the calls that need a person.}
+    \resumeItemListEnd
+
+\newpage
+  \resumeSubheading{IHX - A Perfios Company}{Bangalore, India}
+    {Senior Software Engineer}{Jul 2024 - Feb 2026}
+    \resumeItemListStart
+        \resumeItem{Team lead}{Led a 2-engineer team and was the go-to engineer for the platform, its infrastructure and identity.}
+        \resumeItem{Persistence Engine}
+          {\textit{TypeScript, TypeORM, PostgreSQL, Redis}\newline
+          Architected a single-layer persistence solution that cut average query time from 1-2s to 10-15ms across 10 tables.}
+        \resumeItem{Status Notification Service}
+          {\textit{TypeScript, AWS SQS/SNS, MongoDB}\newline
+          Built a high-throughput system processing 10M+ messages/day to track state across AI/ML entities, surfacing unified real-time status to clients.}
+        \resumeItem{Workflow Orchestration Engine}
+          {\textit{Netflix Conductor, Zookeeper, Redis Sentinel, TypeScript}\newline
+          Architected orchestration for document pipelines (extraction, OCR, classification, QC) with parallel processing, cutting processing time 40\%.}
+    \resumeItemListEnd
+
+\resumeSubheading{IHX - A Perfios Company}{Bangalore, India}
+    {Software Engineer}{Aug 2022 - Jul 2024}
+    \resumeItemListStart
+        \resumeItem{Document Intelligence Platform}
+          {\textit{TypeScript, FastAPI, AWS EKS, MongoDB, S3}\newline
+          Built the document-processing platform for India's largest health benefits administrator, lifting first-instance complete claim submissions from 23\% to 77\% within 2 weeks; now classifies 4M+ medical images a month.}
+        \resumeItem{Platform Infrastructure \& Identity (End-to-End Ownership)}
+          {\textit{Kubernetes, Helm, NGINX, AWS, Grafana, Loki, Prometheus, Keycloak, OAuth 2.0, JWT}\newline
+          As an early engineer, owned infrastructure and access control end-to-end: Kubernetes/Helm scaling and hardening for AI-model serving, the full observability stack, and a Keycloak MFA/SSO solution with custom plugins that cut login time 50\%.}
+    \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%------SKILLS---------
+\section{Technical Skills}
+  \resumeSubHeadingListStart
+    \resumeSubItem{Leadership}{Leading teams of 3-5, architecture and design reviews, code review, mentoring, scoping and estimation, client and stakeholder communication, production ownership}
+    \resumeSubItem{Agents \& LLMs}{Multi-agent orchestration, agent evals \& grading, human-in-the-loop workflows, intelligent RPA (record, replay, shadow, takeover), RAG, LiteLLM, LangGraph, LangChain, AgentScope}
+    \resumeSubItem{AI Governance \& Security}{LLM gateway design, OPA / Rego policy-as-code, agent identity \& short-lived service tokens, SCIM 2.0, access reviews, red-teaming (OWASP LLM/Agentic Top 10, MITRE ATT\&CK), PII-aware routing, budget governance, immutable audit logging}
+    \resumeSubItem{Languages \& Backend}{TypeScript, Golang, Python, SQL; Node.js, FastAPI, Django, Express, REST, WebSockets, Kafka (Redpanda), Temporal, event-driven architecture}
+    \resumeSubItem{Data \& Infra}{PostgreSQL, MongoDB, Redis; AWS (EKS, SQS, SNS, S3, API Gateway, Cognito), Docker, Kubernetes, Helm, GitHub Actions; testing with pytest, Vitest and Playwright}
+    \resumeSubItem{Identity \& Observability}{Keycloak, OAuth 2.0, JWT, MFA, SSO; Grafana, Loki, Tempo, Prometheus}
+  \resumeSubHeadingListEnd
+
+%------PROJECTS---------
+\section{Other Projects}
+  \resumeSubHeadingListStart
+    \resumeSubItem{Collaborative Compiler (JavaScript, WebSockets)}
+      {Real-time multi-user code editor with autocomplete, built by hand before AI coding assistants existed. \href{https://github.com/shreyasY2k/Collaborative-Compiler}{github.com/shreyasY2k/Collaborative-Compiler}}
+    \resumeSubItem{Contra (Three.js)}
+      {Complete 3D run-and-gun shooter built in 2 hours with AI tooling - enemy AI, vehicle physics, particle systems. \href{https://shreyasy2k.github.io/contra}{shreyasy2k.github.io/contra}}
+  \resumeSubHeadingListEnd
+
+%------WRITING & EDUCATION---------
+\section{Technical Writing, Education \& Certifications}
+  \resumeSubHeadingListStart
+    \resumeSubItem{AI Governance \& Knowledge Graphs}{\href{https://medium.com/@shreyasmk.mathur/nobody-left-to-ask-51ebbe36e5d7}{\textit{Nobody Left to Ask}} (2026) - why automated decisions make provenance the only witness left, and three questions vector/RAG stacks structurally cannot answer. \href{https://medium.com/@shreyasmk.mathur/your-database-has-one-clock-it-needs-two-9890210cb73f}{\textit{Your Database Has One Clock. It Needs Two.}} (2026) - bi-temporal modeling for security and audit data.}
+    \resumeSubItem{Identity}{Multi-part series on Keycloak MFA/SSO (custom plugins, SMS/Email/TOTP/Telegram, centralized user management).}
+    \resumeSubItem{Education}{B.E., Information Science, Sapthagiri College of Engineering, Bangalore (2018-2022); CGPA 8.5}
+    \resumeSubItem{Certifications}{\href{https://www.credly.com/badges/8dc8e9d9-f024-46f9-8f77-5a5bd1b3910f}{Claude Certified Developer - Foundations} (Anthropic, 2026); Architecting with Google Compute Engine (Coursera); The Modern JavaScript Bootcamp (Udemy)}
+  \resumeSubHeadingListEnd
+
+\end{document}
