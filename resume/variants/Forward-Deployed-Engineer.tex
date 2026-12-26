@@ -40,7 +40,7 @@
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
 
 % A little more leading than the default: Plex is wide, and dense lines tire the eye
-\linespread{1.10}\selectfont
+\linespread{1.06}\selectfont
 \begin{document}
 
 %-----HEADING---------
@@ -59,23 +59,24 @@
 %------SUMMARY---------
 \section{Summary}
 \small{
-Forward deployed engineer: I sit with the client, learn how their operation actually runs, and ship the system that runs it - backend, UI, infrastructure and identity - then stay through rollout. Worked directly with client teams at \textbf{Flagstar Bank} (at Mphasis) and \textbf{Aditya Birla Health Insurance} (at IHX), turning requirements into production platforms: agent systems running 500+ agents at 1M+ requests/day, and a claims document platform that lifted complete submissions from 23\% to 77\% in 2 weeks. 4+ years in BFSI and health-tech - TypeScript, Golang, Python, Kubernetes, AWS, Keycloak. Built and launched \textbf{Praxis} and \textbf{OntoFlow} solo.
+Forward deployed engineer: I sit with the client, learn how their operation actually runs, and ship the system that runs it - backend, UI, infrastructure and identity - then stay through rollout. Worked directly with client teams at \textbf{Flagstar Bank} (at Mphasis) and \textbf{Aditya Birla Health Insurance} (at IHX), turning requirements into production platforms: agent systems running 500+ agents at 1M+ requests/day, and a claims document platform that lifted complete submissions from 23\% to 77\% in 2 weeks. 4+ years in BFSI and health-tech - TypeScript, Golang, Python, Kubernetes, AWS, Keycloak. Built and launched \textbf{Praxis} (governed AI agents) and \textbf{OntoFlow} (ontologies and knowledge graphs for agents).
 }
 
 %------PRAXIS---------
 \section{Independent Products}
   \resumeSubHeadingListStart
   \resumeSubheading{Praxis - The Platform for Your AI Workforce}{\href{https://praxis.shreyasmk.fyi/}{https://praxis.shreyasmk.fyi}}
-    {Solo builder $\cdot$ Golang, TypeScript, AgentScope, LiteLLM, Temporal, OPA, Keycloak}{}
+    {Golang, TypeScript, LangGraph / LangChain, LiteLLM, Temporal, OPA, Keycloak}{}
     \resumeItemListStart
         \resumeItem{Govern}{Every LLM and tool call passes one identity-aware gateway: each agent is a non-human identity with short-lived tokens, policies written in plain language compile to Rego and are enforced fail-closed by OPA, and spend is attributed to the exact human or agent.}
         \resumeItem{Prove}{A red-team gate (OWASP LLM/Agentic Top 10, MITRE ATT\&CK, EU AI Act) and versioned evals must pass before an agent can deploy; every action lands on one tamper-evident audit trail.}
-        \resumeItem{Build \& run}{Agents are generated from a versioned spec onto AgentScope; business processes run as durable Temporal workflows with human approval on every state-changing call.}
+        \resumeItem{Build \& run}{Agents are generated from a versioned spec onto LangGraph and LangChain; business processes run as durable Temporal workflows with human approval on every state-changing call.}
     \resumeItemListEnd
   \resumeSubheading{OntoFlow - Governed Ontologies and Knowledge Graphs}{\href{https://ontoflow.shreyasmk.fyi/}{https://ontoflow.shreyasmk.fyi}}
-    {Solo builder $\cdot$ Python, FastAPI, React, RDF/OWL, SHACL, Jena, ArcadeDB, MCP}{}
+    {Python, FastAPI, React, RDF/OWL, SHACL, SPARQL, Apache Jena, ArcadeDB, pgvector, MCP}{}
     \resumeItemListStart
         \resumeItem{Design}{Domain experts and an AI co-designer build ontology realms from competency questions; SHACL gates, peer review and a governance vote decide what is integrated, and facts enter only through one guarded, human-reviewed write path.}
+        \resumeItem{Knowledge graph}{Each approved ontology compiles into a live knowledge graph: RDF in Apache Jena as the system of record and ArcadeDB as the property-graph serving store, answering multi-hop SPARQL and graph traversals, plus plain-language questions grounded in the graph through pgvector embeddings, with identity resolution and bi-temporal history (valid time vs. belief time) built in.}
         \resumeItem{Deterministic audit \& replay}{Agents connect to the graph over MCP and act within each person's clearance; every read and write lands on an HMAC-chained, bi-temporal record, so any agent decision can be audited and replayed exactly as the graph stood when it was made.}
     \resumeItemListEnd
   \resumeSubHeadingListEnd
@@ -126,7 +127,7 @@ Forward deployed engineer: I sit with the client, learn how their operation actu
 %------SKILLS---------
 \section{Technical Skills}
   \resumeSubHeadingListStart
-    \resumeSubItem{Agents \& LLMs}{Multi-agent orchestration, agent evals \& grading, human-in-the-loop workflows, intelligent RPA (record, replay, shadow, takeover), RAG, LiteLLM, LangGraph, LangChain, AgentScope}
+    \resumeSubItem{Agents \& LLMs}{Multi-agent orchestration, agent evals \& grading, human-in-the-loop workflows, intelligent RPA (record, replay, shadow, takeover), RAG, LiteLLM, LangGraph, LangChain}
     \resumeSubItem{Languages \& Backend}{TypeScript, Golang, Python, SQL; Node.js, FastAPI, Django, Express, REST, WebSockets, Kafka (Redpanda), Temporal, event-driven architecture}
     \resumeSubItem{Data \& Infra}{PostgreSQL, MongoDB, Redis; AWS (EKS, SQS, SNS, S3, API Gateway, Cognito), Docker, Kubernetes, Helm, GitHub Actions; testing with pytest, Vitest and Playwright}
     \resumeSubItem{Identity \& Observability}{Keycloak, OAuth 2.0, JWT, MFA, SSO; Grafana, Loki, Tempo, Prometheus}
